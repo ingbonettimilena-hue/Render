@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Noticias - Panel de Administración</title>
+    <link rel="stylesheet" href="/css/admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body class="admin-page">
+    <%- include('partials/sidebar', { active: 'noticias' }) %>
+    
+    <div class="admin-content">
+        <%- include('partials/header') %>
+        
+        <div class="content-wrapper">
+            <div class="page-header">
+                <div>
+                    <h1>Gestión de Blog / Noticias</h1>
+                    <p>Administra las noticias y artículos del blog</p>
+                </div>
+                <a href="/admin/noticias/nueva" class="btn btn-primary">
+                    <span class="material-icons">add</span>
+                    Nueva Noticia
+                </a>
+            </div>
+            
+            <% if (mensaje) { %>
+            <div class="alert alert-success">
+                <span class="material-icons">check_circle</span>
+                <%= mensaje %>
+            </div>
+            <% } %>
+            
+            <div class="table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Imagen</th>
+                            <th>Título</th>
+                            <th>Categoría</th>
+                            <th>Autor</th>
+                            <th>Fecha</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% if (noticias.length === 0) { %>
+                        <tr>
+                            <td colspan="8" class="text-center">No hay noticias registradas</td>
+                        </tr>
+                        <% } else { %>
+                            <% noticias.forEach(noticia => { %>
+                            <tr>
+                                <td><%= noticia.id %></td>
+                                <td>
+                                    <img src="<%= noticia.imagen %>" alt="<%= noticia.titulo %>" class="table-image" onerror="this.src='https://via.placeholder.com/80x60/e74c3c/ffffff?text=Sin+Imagen'">
+                                </td>
+                                <td>
+                                    <strong><%= noticia.titulo %></strong>
+                                    <br>
+                                    <small class="text-muted"><%= noticia.resumen.substring(0, 60) %>...</small>
+                                </td>
+                                <td><span class="badge badge-info"><%= noticia.categoria %></span></td>
+                                <td><%= noticia.autor %></td>
+                                <td>
+                                    <% if (noticia.fechaPublicacion) { %>
+                                        <%= new Date(noticia.fechaPublicacion).toLocaleDateString('es-AR') %>
+                                    <% } else { %>
+                                        <span class="text-muted">Sin publicar</span>
+                                    <% } %>
+                                </td>
+                                <td>
+                                    <span class="badge badge-<%= noticia.publicado ? 'disponible' : 'reservado' %>">
+                                        <%= noticia.publicado ? 'Publicado' : 'Borrador' %>
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <% if (noticia.publicado) { %>
+                                        <a href="/blog/<%= noticia.slug %>" target="_blank" class="btn-icon" title="Ver">
+                                            <span class="material-icons">visibility</span>
+                                        </a>
+                                        <% } %>
+                                        <a href="/admin/noticias/editar/<%= noticia.id %>" class="btn-icon" title="Editar">
+                                            <span class="material-icons">edit</span>
+                                        </a>
+                                        <button onclick="eliminarNoticia(<%= noticia.id %>, '<%= noticia.titulo %>')" class="btn-icon btn-danger" title="Eliminar">
+                                            <span class="material-icons">delete</span>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <% }); %>
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal de confirmación -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content">
+            <h3>¿Confirmar eliminación?</h3>
+            <p id="deleteMessage"></p>
+            <form id="deleteForm" method="POST">
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeDeleteModal()">Cancelar</button>
+                    <button type="submit" class="btn btn-danger">Eliminar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script src="/js/admin.js"></script>
+    <script>
+        function eliminarNoticia(id, titulo) {
+            document.getElementById('deleteMessage').textContent = `¿Estás seguro de eliminar la noticia "${titulo}"?`;
+            document.getElementById('deleteForm').action = `/admin/noticias/eliminar/${id}`;
+            document.getElementById('deleteModal').style.display = 'flex';
+        }
+        
+        function closeDeleteModal() {
+            document.getElementById('deleteModal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Unidades - Panel de Administración</title>
+    <link rel="stylesheet" href="/css/admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body class="admin-page">
+    <%- include('partials/sidebar', { active: 'unidades' }) %>
+    
+    <div class="admin-content">
+        <%- include('partials/header') %>
+        
+        <div class="content-wrapper">
+            <div class="page-header">
+                <div>
+                    <h1>Gestión de Unidades</h1>
+                    <p>Administra las unidades disponibles para la venta</p>
+                </div>
+                <a href="/admin/unidades/nueva" class="btn btn-primary">
+                    <span class="material-icons">add</span>
+                    Nueva Unidad
+                </a>
+            </div>
+            
+            <% if (mensaje) { %>
+            <div class="alert alert-success">
+                <span class="material-icons">check_circle</span>
+                <%= mensaje %>
+            </div>
+            <% } %>
+            
+            <div class="table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Imagen</th>
+                            <th>Nombre</th>
+                            <th>Tipo</th>
+                            <th>Superficie</th>
+                            <th>Precio</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% if (unidades.length === 0) { %>
+                        <tr>
+                            <td colspan="8" class="text-center">No hay unidades registradas</td>
+                        </tr>
+                        <% } else { %>
+                            <% unidades.forEach(unidad => { %>
+                            <tr>
+                                <td><%= unidad.id %></td>
+                                <td>
+                                    <img src="<%= unidad.imagen %>" alt="<%= unidad.nombre %>" class="table-image" onerror="this.src='https://via.placeholder.com/80x60/34495e/ffffff?text=Sin+Imagen'">
+                                </td>
+                                <td><strong><%= unidad.nombre %></strong></td>
+                                <td><%= unidad.tipo %></td>
+                                <td><%= unidad.superficie %></td>
+                                <td><strong><%= unidad.precio %></strong></td>
+                                <td>
+                                    <span class="badge badge-<%= unidad.estado %>">
+                                        <%= unidad.estado === 'disponible' ? 'Disponible' : unidad.estado === 'vendido' ? 'Vendido' : 'Reservado' %>
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <a href="/admin/unidades/editar/<%= unidad.id %>" class="btn-icon" title="Editar">
+                                            <span class="material-icons">edit</span>
+                                        </a>
+                                        <button onclick="eliminarUnidad(<%= unidad.id %>, '<%= unidad.nombre %>')" class="btn-icon btn-danger" title="Eliminar">
+                                            <span class="material-icons">delete</span>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <% }); %>
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal de confirmación -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content">
+            <h3>¿Confirmar eliminación?</h3>
+            <p id="deleteMessage"></p>
+            <form id="deleteForm" method="POST">
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeDeleteModal()">Cancelar</button>
+                    <button type="submit" class="btn btn-danger">Eliminar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script src="/js/admin.js"></script>
+    <script>
+        function eliminarUnidad(id, nombre) {
+            document.getElementById('deleteMessage').textContent = `¿Estás seguro de eliminar la unidad "${nombre}"?`;
+            document.getElementById('deleteForm').action = `/admin/unidades/eliminar/${id}`;
+            document.getElementById('deleteModal').style.display = 'flex';
+        }
+        
+        function closeDeleteModal() {
+            document.getElementById('deleteModal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

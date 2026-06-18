@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Tours 360° - Panel de Administración</title>
+    <link rel="stylesheet" href="/css/admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body class="admin-page">
+    <%- include('partials/sidebar', { active: 'tours' }) %>
+    
+    <div class="admin-content">
+        <%- include('partials/header') %>
+        
+        <div class="content-wrapper">
+            <div class="page-header">
+                <div>
+                    <h1>Gestión de Tours Virtuales 360°</h1>
+                    <p>Administra los tours virtuales del proyecto</p>
+                </div>
+                <a href="/admin/tours/nuevo" class="btn btn-primary">
+                    <span class="material-icons">add</span>
+                    Nuevo Tour 360°
+                </a>
+            </div>
+            
+            <% if (mensaje) { %>
+            <div class="alert alert-success">
+                <span class="material-icons">check_circle</span>
+                <%= mensaje %>
+            </div>
+            <% } %>
+            
+            <div class="cards-grid">
+                <% if (tours.length === 0) { %>
+                <div class="empty-state">
+                    <span class="material-icons">360</span>
+                    <h3>No hay tours virtuales</h3>
+                    <p>Comienza agregando tu primer tour virtual 360°</p>
+                    <a href="/admin/tours/nuevo" class="btn btn-primary">Crear Tour</a>
+                </div>
+                <% } else { %>
+                    <% tours.forEach(tour => { %>
+                    <div class="tour-card">
+                        <div class="tour-image">
+                            <img src="<%= tour.imagen %>" alt="<%= tour.titulo %>" onerror="this.src='https://via.placeholder.com/400x250/3498db/ffffff?text=Tour+360'">
+                            <div class="tour-badge <%= tour.activo ? 'active' : 'inactive' %>">
+                                <%= tour.activo ? 'Activo' : 'Inactivo' %>
+                            </div>
+                        </div>
+                        <div class="tour-content">
+                            <h3><%= tour.titulo %></h3>
+                            <p><%= tour.descripcion %></p>
+                            <div class="tour-url">
+                                <span class="material-icons">link</span>
+                                <a href="<%= tour.url %>" target="_blank"><%= tour.url %></a>
+                            </div>
+                            <div class="tour-actions">
+                                <a href="<%= tour.url %>" target="_blank" class="btn btn-secondary btn-sm">
+                                    <span class="material-icons">visibility</span>
+                                    Ver Tour
+                                </a>
+                                <a href="/admin/tours/editar/<%= tour.id %>" class="btn btn-primary btn-sm">
+                                    <span class="material-icons">edit</span>
+                                    Editar
+                                </a>
+                                <button onclick="eliminarTour(<%= tour.id %>, '<%= tour.titulo %>')" class="btn btn-danger btn-sm">
+                                    <span class="material-icons">delete</span>
+                                    Eliminar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <% }); %>
+                <% } %>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal de confirmación -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content">
+            <h3>¿Confirmar eliminación?</h3>
+            <p id="deleteMessage"></p>
+            <form id="deleteForm" method="POST">
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeDeleteModal()">Cancelar</button>
+                    <button type="submit" class="btn btn-danger">Eliminar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script src="/js/admin.js"></script>
+    <script>
+        function eliminarTour(id, titulo) {
+            document.getElementById('deleteMessage').textContent = `¿Estás seguro de eliminar el tour "${titulo}"?`;
+            document.getElementById('deleteForm').action = `/admin/tours/eliminar/${id}`;
+            document.getElementById('deleteModal').style.display = 'flex';
+        }
+        
+        function closeDeleteModal() {
+            document.getElementById('deleteModal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

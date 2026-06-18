@@ -21,6 +21,8 @@
                 <li><a href="#amenities">Amenities</a></li>
                 <li><a href="#renders">Renders</a></li>
                 <li><a href="#avances">Avances</a></li>
+                <li><a href="#tours">Tours 360°</a></li>
+                <li><a href="/blog">Blog</a></li>
                 <li><a href="#ubicacion">Ubicación</a></li>
                 <li><a href="#contacto">Contacto</a></li>
             </ul>
@@ -224,6 +226,80 @@
             </div>
         </div>
     </section>
+
+    <!-- Tours Virtuales 360° -->
+    <% if (tours && tours.length > 0) { %>
+    <section id="tours" class="tours-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Tours Virtuales 360°</h2>
+                <p>Explora nuestro proyecto desde cualquier lugar</p>
+            </div>
+            <div class="tours-grid">
+                <% tours.forEach(tour => { %>
+                <div class="tour-card-public">
+                    <div class="tour-image">
+                        <img src="<%= tour.imagen %>" alt="<%= tour.titulo %>" onerror="this.src='https://via.placeholder.com/400x300/3498db/ffffff?text=Tour+360'">
+                        <span class="tour-360-badge">
+                            <span class="material-icons">360</span>
+                            360°
+                        </span>
+                    </div>
+                    <div class="tour-content">
+                        <h3><%= tour.titulo %></h3>
+                        <p><%= tour.descripcion %></p>
+                        <a href="<%= tour.url %>" target="_blank" class="btn btn-primary">
+                            <span class="material-icons">visibility</span>
+                            Ver Tour Virtual
+                        </a>
+                    </div>
+                </div>
+                <% }); %>
+            </div>
+        </div>
+    </section>
+    <% } %>
+
+    <!-- Blog / Noticias -->
+    <% if (noticias && noticias.length > 0) { %>
+    <section id="blog" class="blog-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Últimas Noticias</h2>
+                <p>Mantente informado sobre nuestros avances</p>
+            </div>
+            <div class="blog-grid">
+                <% noticias.forEach(noticia => { %>
+                <article class="blog-card">
+                    <div class="blog-image">
+                        <img src="<%= noticia.imagen %>" alt="<%= noticia.titulo %>" onerror="this.src='https://via.placeholder.com/600x400/e74c3c/ffffff?text=<%= noticia.categoria %>'">
+                        <span class="blog-category"><%= noticia.categoria %></span>
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span class="material-icons">calendar_today</span>
+                            <span><%= new Date(noticia.fechaPublicacion).toLocaleDateString('es-AR') %></span>
+                        </div>
+                        <h2><%= noticia.titulo %></h2>
+                        <p><%= noticia.resumen %></p>
+                        <a href="/blog/<%= noticia.slug %>" class="btn btn-secondary">
+                            Leer más
+                            <span class="material-icons">arrow_forward</span>
+                        </a>
+                    </div>
+                </article>
+                <% }); %>
+            </div>
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="/blog" class="btn btn-primary">
+                    Ver todas las noticias
+                    <span class="material-icons">arrow_forward</span>
+                </a>
+            </div>
+        </div>
+    </section>
+    <% } %>
+
 
     <!-- Ubicación -->
     <section id="ubicacion" class="ubicacion">

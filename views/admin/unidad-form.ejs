@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= accion === 'crear' ? 'Nueva' : 'Editar' %> Unidad - Panel de Administración</title>
+    <link rel="stylesheet" href="/css/admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body class="admin-page">
+    <%- include('partials/sidebar', { active: 'unidades' }) %>
+    
+    <div class="admin-content">
+        <%- include('partials/header') %>
+        
+        <div class="content-wrapper">
+            <div class="page-header">
+                <div>
+                    <h1><%= accion === 'crear' ? 'Nueva' : 'Editar' %> Unidad</h1>
+                    <p><%= accion === 'crear' ? 'Agrega una nueva unidad al catálogo' : 'Modifica los datos de la unidad' %></p>
+                </div>
+                <a href="/admin/unidades" class="btn btn-secondary">
+                    <span class="material-icons">arrow_back</span>
+                    Volver
+                </a>
+            </div>
+            
+            <div class="form-container">
+                <form method="POST" action="<%= accion === 'crear' ? '/admin/unidades/crear' : '/admin/unidades/editar/' + unidad.id %>" enctype="multipart/form-data" class="admin-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nombre">
+                                <span class="material-icons">title</span>
+                                Nombre de la Unidad *
+                            </label>
+                            <input type="text" id="nombre" name="nombre" value="<%= unidad ? unidad.nombre : '' %>" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="tipo">
+                                <span class="material-icons">bed</span>
+                                Tipo *
+                            </label>
+                            <input type="text" id="tipo" name="tipo" value="<%= unidad ? unidad.tipo : '' %>" placeholder="Ej: 2 Ambientes" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="superficie">
+                                <span class="material-icons">square_foot</span>
+                                Superficie *
+                            </label>
+                            <input type="text" id="superficie" name="superficie" value="<%= unidad ? unidad.superficie : '' %>" placeholder="Ej: 45m²" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="precio">
+                                <span class="material-icons">attach_money</span>
+                                Precio *
+                            </label>
+                            <input type="text" id="precio" name="precio" value="<%= unidad ? unidad.precio : '' %>" placeholder="Ej: $85,000" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="estado">
+                            <span class="material-icons">info</span>
+                            Estado *
+                        </label>
+                        <select id="estado" name="estado" required>
+                            <option value="disponible" <%= unidad && unidad.estado === 'disponible' ? 'selected' : '' %>>Disponible</option>
+                            <option value="reservado" <%= unidad && unidad.estado === 'reservado' ? 'selected' : '' %>>Reservado</option>
+                            <option value="vendido" <%= unidad && unidad.estado === 'vendido' ? 'selected' : '' %>>Vendido</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="imagen">
+                                <span class="material-icons">image</span>
+                                Imagen de la Unidad <%= accion === 'crear' ? '*' : '(opcional)' %>
+                            </label>
+                            <input type="file" id="imagen" name="imagen" accept="image/*" <%= accion === 'crear' ? 'required' : '' %>>
+                            <% if (unidad && unidad.imagen) { %>
+                            <div class="current-image">
+                                <img src="<%= unidad.imagen %>" alt="Imagen actual">
+                                <small>Imagen actual</small>
+                            </div>
+                            <% } %>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="plano">
+                                <span class="material-icons">architecture</span>
+                                Plano de la Unidad <%= accion === 'crear' ? '*' : '(opcional)' %>
+                            </label>
+                            <input type="file" id="plano" name="plano" accept="image/*" <%= accion === 'crear' ? 'required' : '' %>>
+                            <% if (unidad && unidad.plano) { %>
+                            <div class="current-image">
+                                <img src="<%= unidad.plano %>" alt="Plano actual">
+                                <small>Plano actual</small>
+                            </div>
+                            <% } %>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <a href="/admin/unidades" class="btn btn-secondary">Cancelar</a>
+                        <button type="submit" class="btn btn-primary">
+                            <span class="material-icons"><%= accion === 'crear' ? 'add' : 'save' %></span>
+                            <%= accion === 'crear' ? 'Crear Unidad' : 'Guardar Cambios' %>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Panel de Administración</title>
+    <link rel="stylesheet" href="/css/admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body class="admin-page">
+    <%- include('partials/sidebar', { active: 'dashboard' }) %>
+    
+    <div class="admin-content">
+        <%- include('partials/header') %>
+        
+        <div class="content-wrapper">
+            <div class="page-header">
+                <h1>Dashboard</h1>
+                <p>Bienvenido al panel de administración</p>
+            </div>
+            
+            <!-- Estadísticas Rápidas -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <span class="material-icons">home</span>
+                    </div>
+                    <div class="stat-info">
+                        <h3><%= totalUnidades %></h3>
+                        <p>Total Unidades</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <span class="material-icons">check_circle</span>
+                    </div>
+                    <div class="stat-info">
+                        <h3><%= estadisticas.vendidas %></h3>
+                        <p>Unidades Vendidas</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <span class="material-icons">schedule</span>
+                    </div>
+                    <div class="stat-info">
+                        <h3><%= estadisticas.reservadas %></h3>
+                        <p>Unidades Reservadas</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon purple">
+                        <span class="material-icons">inventory_2</span>
+                    </div>
+                    <div class="stat-info">
+                        <h3><%= estadisticas.disponibles %></h3>
+                        <p>Unidades Disponibles</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Gráfico de Ventas -->
+            <div class="dashboard-row">
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h2>Estado de Ventas</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="progress-chart">
+                            <div class="progress-bar-large">
+                                <div class="progress-fill vendido" style="width: <%= estadisticas.porcentajeVendido %>%">
+                                    <%= estadisticas.porcentajeVendido %>%
+                                </div>
+                                <div class="progress-fill reservado" style="width: <%= estadisticas.porcentajeReservado %>%">
+                                    <%= estadisticas.porcentajeReservado %>%
+                                </div>
+                            </div>
+                            <div class="progress-legend">
+                                <div class="legend-item">
+                                    <span class="legend-color vendido"></span>
+                                    <span>Vendidas (<%= estadisticas.vendidas %>)</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-color reservado"></span>
+                                    <span>Reservadas (<%= estadisticas.reservadas %>)</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-color disponible"></span>
+                                    <span>Disponibles (<%= estadisticas.disponibles %>)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h2>Accesos Rápidos</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="quick-actions">
+                            <a href="/admin/unidades/nueva" class="quick-action-btn">
+                                <span class="material-icons">add_home</span>
+                                <span>Nueva Unidad</span>
+                            </a>
+                            <a href="/admin/tours/nuevo" class="quick-action-btn">
+                                <span class="material-icons">360</span>
+                                <span>Nuevo Tour 360°</span>
+                            </a>
+                            <a href="/admin/noticias/nueva" class="quick-action-btn">
+                                <span class="material-icons">article</span>
+                                <span>Nueva Noticia</span>
+                            </a>
+                            <a href="/" target="_blank" class="quick-action-btn">
+                                <span class="material-icons">visibility</span>
+                                <span>Ver Sitio Público</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Resumen de Contenido -->
+            <div class="dashboard-row">
+                <div class="dashboard-card full-width">
+                    <div class="card-header">
+                        <h2>Resumen de Contenido</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="content-summary">
+                            <div class="summary-item">
+                                <span class="material-icons">view_in_ar</span>
+                                <div>
+                                    <h3><%= totalTours %></h3>
+                                    <p>Tours Virtuales 360°</p>
+                                </div>
+                            </div>
+                            <div class="summary-item">
+                                <span class="material-icons">newspaper</span>
+                                <div>
+                                    <h3><%= totalNoticias %></h3>
+                                    <p>Noticias en el Blog</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/js/admin.js"></script>
+</body>
+</html>

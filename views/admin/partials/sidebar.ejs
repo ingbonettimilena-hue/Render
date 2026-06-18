@@ -1,0 +1,40 @@
+<aside class="admin-sidebar">
+    <div class="sidebar-header">
+        <span class="material-icons">apartment</span>
+        <h2>Admin Panel</h2>
+    </div>
+    
+    <nav class="sidebar-nav">
+        <a href="/admin/dashboard" class="nav-item <%= active === 'dashboard' ? 'active' : '' %>">
+            <span class="material-icons">dashboard</span>
+            <span>Dashboard</span>
+        </a>
+        
+        <a href="/admin/unidades" class="nav-item <%= active === 'unidades' ? 'active' : '' %>">
+            <span class="material-icons">home_work</span>
+            <span>Unidades</span>
+        </a>
+        
+        <a href="/admin/tours" class="nav-item <%= active === 'tours' ? 'active' : '' %>">
+            <span class="material-icons">360</span>
+            <span>Tours 360°</span>
+        </a>
+        
+        <a href="/admin/noticias" class="nav-item <%= active === 'noticias' ? 'active' : '' %>">
+            <span class="material-icons">article</span>
+            <span>Blog / Noticias</span>
+        </a>
+        
+        <div class="nav-divider"></div>
+        
+        <a href="/" target="_blank" class="nav-item">
+            <span class="material-icons">visibility</span>
+            <span>Ver Sitio</span>
+        </a>
+        
+        <a href="/admin/logout" class="nav-item">
+            <span class="material-icons">logout</span>
+            <span>Cerrar Sesión</span>
+        </a>
+    </nav>
+</aside>

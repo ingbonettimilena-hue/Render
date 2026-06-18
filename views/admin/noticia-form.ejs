@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= accion === 'crear' ? 'Nueva' : 'Editar' %> Noticia - Panel de Administración</title>
+    <link rel="stylesheet" href="/css/admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body class="admin-page">
+    <%- include('partials/sidebar', { active: 'noticias' }) %>
+    
+    <div class="admin-content">
+        <%- include('partials/header') %>
+        
+        <div class="content-wrapper">
+            <div class="page-header">
+                <div>
+                    <h1><%= accion === 'crear' ? 'Nueva' : 'Editar' %> Noticia</h1>
+                    <p><%= accion === 'crear' ? 'Crea una nueva entrada en el blog' : 'Modifica la noticia' %></p>
+                </div>
+                <a href="/admin/noticias" class="btn btn-secondary">
+                    <span class="material-icons">arrow_back</span>
+                    Volver
+                </a>
+            </div>
+            
+            <div class="form-container">
+                <form method="POST" action="<%= accion === 'crear' ? '/admin/noticias/crear' : '/admin/noticias/editar/' + noticia.id %>" enctype="multipart/form-data" class="admin-form">
+                    <div class="form-group">
+                        <label for="titulo">
+                            <span class="material-icons">title</span>
+                            Título de la Noticia *
+                        </label>
+                        <input type="text" id="titulo" name="titulo" value="<%= noticia ? noticia.titulo : '' %>" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="resumen">
+                            <span class="material-icons">short_text</span>
+                            Resumen *
+                        </label>
+                        <textarea id="resumen" name="resumen" rows="2" required><%= noticia ? noticia.resumen : '' %></textarea>
+                        <small>Breve descripción que aparecerá en las vistas previas</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="contenido">
+                            <span class="material-icons">article</span>
+                            Contenido *
+                        </label>
+                        <textarea id="contenido" name="contenido" rows="10" required><%= noticia ? noticia.contenido : '' %></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="categoria">
+                                <span class="material-icons">category</span>
+                                Categoría *
+                            </label>
+                            <select id="categoria" name="categoria" required>
+                                <option value="Avances" <%= noticia && noticia.categoria === 'Avances' ? 'selected' : '' %>>Avances</option>
+                                <option value="Novedades" <%= noticia && noticia.categoria === 'Novedades' ? 'selected' : '' %>>Novedades</option>
+                                <option value="Eventos" <%= noticia && noticia.categoria === 'Eventos' ? 'selected' : '' %>>Eventos</option>
+                                <option value="Noticias" <%= noticia && noticia.categoria === 'Noticias' ? 'selected' : '' %>>Noticias</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="autor">
+                                <span class="material-icons">person</span>
+                                Autor *
+                            </label>
+                            <input type="text" id="autor" name="autor" value="<%= noticia ? noticia.autor : 'Constructora Premium' %>" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="imagen">
+                            <span class="material-icons">image</span>
+                            Imagen Destacada <%= accion === 'crear' ? '*' : '(opcional)' %>
+                        </label>
+                        <input type="file" id="imagen" name="imagen" accept="image/*" <%= accion === 'crear' ? 'required' : '' %>>
+                        <% if (noticia && noticia.imagen) { %>
+                        <div class="current-image">
+                            <img src="<%= noticia.imagen %>" alt="Imagen actual">
+                            <small>Imagen actual</small>
+                        </div>
+                        <% } %>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="publicado">
+                            <span class="material-icons">visibility</span>
+                            Estado de Publicación
+                        </label>
+                        <select id="publicado" name="publicado" required>
+                            <option value="true" <%= noticia && noticia.publicado ? 'selected' : '' %>>Publicado (visible en el sitio)</option>
+                            <option value="false" <%= noticia && !noticia.publicado ? 'selected' : '' %>>Borrador (oculto)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <a href="/admin/noticias" class="btn btn-secondary">Cancelar</a>
+                        <button type="submit" class="btn btn-primary">
+                            <span class="material-icons"><%= accion === 'crear' ? 'add' : 'save' %></span>
+                            <%= accion === 'crear' ? 'Crear Noticia' : 'Guardar Cambios' %>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/js/admin.js"></script>
+</body>
+</html>

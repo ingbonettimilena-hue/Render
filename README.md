@@ -1,19 +1,32 @@
 # Sitio Web Constructora Premium
 
-Sitio web profesional para empresa constructora desarrollado con Node.js y Express. Incluye gestión de unidades en venta, visualización de avances de obra, amenities, renders y formulario de contacto.
+Sitio web profesional para empresa constructora desarrollado con Node.js y Express. Incluye gestión de unidades en venta, visualización de avances de obra, amenities, renders, tours virtuales 360°, blog de noticias y un completo panel de administración.
 
 ## 🚀 Características
 
+### Frontend Público
 - ✅ Diseño moderno y responsive
 - ✅ Gestión de unidades en venta con estados (disponible, vendido, reservado)
 - ✅ Visualización de porcentaje de ventas con gráficos
 - ✅ Galería de renders del proyecto
 - ✅ Timeline de avances de obra con fotos
 - ✅ Sección de amenities con iconos
+- ✅ Tours virtuales 360° integrados
+- ✅ Blog de noticias con categorías
 - ✅ Mapa de ubicación integrado
 - ✅ Formulario de contacto funcional
 - ✅ Navegación suave y animaciones
 - ✅ Optimizado para dispositivos móviles
+
+### Panel de Administración
+- ✅ Sistema de autenticación seguro
+- ✅ Dashboard con estadísticas en tiempo real
+- ✅ CRUD completo de unidades
+- ✅ Gestión de tours virtuales 360°
+- ✅ Sistema de blog con editor
+- ✅ Subida de imágenes con validación
+- ✅ Interfaz intuitiva y moderna
+- ✅ Responsive para gestión desde cualquier dispositivo
 
 ## 📋 Requisitos Previos
 
@@ -230,17 +243,146 @@ Para problemas o preguntas:
 
 Este proyecto es de código abierto y está disponible bajo la licencia ISC.
 
+## 🔐 Panel de Administración
+
+### Acceso
+```
+URL: http://localhost:3000/admin/login
+Usuario: admin
+Contraseña: admin123
+```
+
+> ⚠️ **IMPORTANTE:** Cambia estas credenciales en producción.
+
+### Funcionalidades
+
+#### 📊 Dashboard
+- Estadísticas en tiempo real de ventas
+- Gráficos de porcentaje de unidades
+- Accesos rápidos a funciones principales
+- Resumen de contenido
+
+#### 🏠 Gestión de Unidades
+- Crear, editar y eliminar unidades
+- Subida de imágenes y planos
+- Control de estados (disponible, vendido, reservado)
+- Vista previa de imágenes
+
+#### 🌐 Tours Virtuales 360°
+- Agregar tours de plataformas como Matterport, Kuula, etc.
+- Activar/desactivar tours
+- Gestión de imágenes de portada
+- Integración automática en el sitio público
+
+#### 📰 Blog de Noticias
+- Editor de noticias con categorías
+- Sistema de borradores y publicación
+- Generación automática de slugs
+- Gestión de imágenes destacadas
+- Vista pública en `/blog`
+
+### Documentación Completa
+
+Para más detalles sobre el uso del panel de administración, consulta:
+- **[PANEL_ADMIN.md](PANEL_ADMIN.md)** - Documentación completa del panel
+
+## 📁 Estructura del Proyecto Actualizada
+
+```
+constructora-website/
+├── public/
+│   ├── css/
+│   │   ├── styles.css          # Estilos del sitio público
+│   │   └── admin.css           # Estilos del panel admin
+│   ├── js/
+│   │   ├── main.js             # JavaScript del sitio público
+│   │   └── admin.js            # JavaScript del panel admin
+│   └── images/
+│       ├── units/              # Fotos de unidades
+│       ├── plans/              # Planos de unidades
+│       ├── renders/            # Renders del proyecto
+│       ├── progress/           # Fotos de avances
+│       ├── tours/              # Imágenes de tours 360°
+│       ├── blog/               # Imágenes del blog
+│       └── uploads/            # Imágenes subidas desde admin
+├── views/
+│   ├── index.ejs               # Página principal
+│   ├── blog.ejs                # Lista de noticias
+│   ├── noticia.ejs             # Noticia individual
+│   └── admin/                  # Vistas del panel admin
+│       ├── login.ejs
+│       ├── dashboard.ejs
+│       ├── unidades.ejs
+│       ├── unidad-form.ejs
+│       ├── tours.ejs
+│       ├── tour-form.ejs
+│       ├── noticias.ejs
+│       ├── noticia-form.ejs
+│       └── partials/
+│           ├── sidebar.ejs
+│           └── header.ejs
+├── server.js                   # Servidor Express con todas las rutas
+├── package.json
+├── README.md                   # Este archivo
+├── PANEL_ADMIN.md             # Documentación del panel admin
+└── .env.example               # Variables de entorno
+
+```
+
+## 🆕 Nuevas Rutas
+
+### Rutas Públicas
+- `GET /` - Página principal
+- `GET /blog` - Lista de noticias
+- `GET /blog/:slug` - Noticia individual
+- `POST /contacto` - Enviar formulario de contacto
+
+### Rutas del Panel Admin
+- `GET /admin/login` - Página de login
+- `POST /admin/login` - Procesar login
+- `GET /admin/logout` - Cerrar sesión
+- `GET /admin/dashboard` - Dashboard principal
+- `GET /admin/unidades` - Listar unidades
+- `GET /admin/unidades/nueva` - Formulario nueva unidad
+- `POST /admin/unidades/crear` - Crear unidad
+- `GET /admin/unidades/editar/:id` - Formulario editar unidad
+- `POST /admin/unidades/editar/:id` - Actualizar unidad
+- `POST /admin/unidades/eliminar/:id` - Eliminar unidad
+- `GET /admin/tours` - Listar tours 360°
+- `GET /admin/tours/nuevo` - Formulario nuevo tour
+- `POST /admin/tours/crear` - Crear tour
+- `GET /admin/tours/editar/:id` - Formulario editar tour
+- `POST /admin/tours/editar/:id` - Actualizar tour
+- `POST /admin/tours/eliminar/:id` - Eliminar tour
+- `GET /admin/noticias` - Listar noticias
+- `GET /admin/noticias/nueva` - Formulario nueva noticia
+- `POST /admin/noticias/crear` - Crear noticia
+- `GET /admin/noticias/editar/:id` - Formulario editar noticia
+- `POST /admin/noticias/editar/:id` - Actualizar noticia
+- `POST /admin/noticias/eliminar/:id` - Eliminar noticia
+
+## 🔒 Seguridad
+
+- Autenticación con sesiones (`express-session`)
+- Contraseñas hasheadas con `bcryptjs`
+- Protección de rutas con middleware
+- Validación de archivos subidos
+- Límite de tamaño de archivos (10MB)
+- Solo imágenes permitidas (JPG, PNG, GIF, WEBP)
+
 ## ✨ Mejoras Futuras
 
-- [ ] Panel de administración para gestionar unidades
+- [ ] Base de datos persistente (MongoDB/PostgreSQL)
+- [ ] Sistema de roles y permisos múltiples
+- [ ] Editor WYSIWYG para el blog
 - [ ] Sistema de reservas online
 - [ ] Chat en vivo
 - [ ] Integración con CRM
-- [ ] Tour virtual 360°
 - [ ] Calculadora de hipotecas
-- [ ] Blog de noticias
 - [ ] Multiidioma
+- [ ] Notificaciones por email
+- [ ] Estadísticas avanzadas
 
 ---
 
-Desarrollado con ❤️ para Constructora Premium
+**Desarrollado con ❤️ por Bob para Constructora Premium**

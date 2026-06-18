@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= noticia.titulo %> - Constructora Premium</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+    <!-- Navegación -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>Constructora Premium</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/">Inicio</a></li>
+                <li><a href="/#unidades">Unidades</a></li>
+                <li><a href="/#amenities">Amenities</a></li>
+                <li><a href="/blog" class="active">Blog</a></li>
+                <li><a href="/#contacto">Contacto</a></li>
+            </ul>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Artículo -->
+    <article class="noticia-single">
+        <div class="container">
+            <div class="noticia-header">
+                <a href="/blog" class="back-link">
+                    <span class="material-icons">arrow_back</span>
+                    Volver al blog
+                </a>
+                <span class="noticia-category"><%= noticia.categoria %></span>
+                <h1><%= noticia.titulo %></h1>
+                <div class="noticia-meta">
+                    <span class="material-icons">calendar_today</span>
+                    <span><%= new Date(noticia.fechaPublicacion).toLocaleDateString('es-AR', { year: 'numeric', month: 'long', day: 'numeric' }) %></span>
+                    <span class="material-icons">person</span>
+                    <span><%= noticia.autor %></span>
+                </div>
+            </div>
+            
+            <div class="noticia-image">
+                <img src="<%= noticia.imagen %>" alt="<%= noticia.titulo %>" onerror="this.src='https://via.placeholder.com/1200x600/e74c3c/ffffff?text=<%= noticia.categoria %>'">
+            </div>
+            
+            <div class="noticia-content">
+                <div class="noticia-body">
+                    <%= noticia.contenido.split('\n').map(p => `<p>${p}</p>`).join('') %>
+                </div>
+                
+                <div class="noticia-footer">
+                    <a href="/blog" class="btn btn-primary">
+                        <span class="material-icons">arrow_back</span>
+                        Volver al blog
+                    </a>
+                </div>
+            </div>
+        </div>
+    </article>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Constructora Premium</h3>
+                    <p>Construyendo sueños desde 2004</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="/">Inicio</a></li>
+                        <li><a href="/#unidades">Unidades</a></li>
+                        <li><a href="/blog">Blog</a></li>
+                        <li><a href="/#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Términos y Condiciones</a></li>
+                        <li><a href="#">Política de Privacidad</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Constructora Premium. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>
