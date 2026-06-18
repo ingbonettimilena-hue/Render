@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Constructora Premium - Tu Hogar Ideal</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+    <!-- Navegación -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>Constructora Premium</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#unidades">Unidades</a></li>
+                <li><a href="#amenities">Amenities</a></li>
+                <li><a href="#renders">Renders</a></li>
+                <li><a href="#avances">Avances</a></li>
+                <li><a href="#ubicacion">Ubicación</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Tu Hogar Soñado Te Espera</h1>
+            <p class="hero-subtitle">Desarrollo inmobiliario de lujo con las mejores amenities</p>
+            <a href="#unidades" class="btn btn-primary">Ver Unidades</a>
+        </div>
+    </section>
+
+    <!-- Sobre la Empresa -->
+    <section id="empresa" class="empresa">
+        <div class="container">
+            <div class="section-header">
+                <h2>Sobre Nosotros</h2>
+                <p>Más de 20 años construyendo sueños</p>
+            </div>
+            <div class="empresa-content">
+                <div class="empresa-text">
+                    <h3>Excelencia en Construcción</h3>
+                    <p>Somos una empresa constructora con más de dos décadas de experiencia en el desarrollo de proyectos inmobiliarios de alta calidad. Nuestro compromiso es entregar hogares que superen las expectativas de nuestros clientes.</p>
+                    <p>Cada proyecto es diseñado con atención al detalle, utilizando materiales de primera calidad y las últimas tecnologías en construcción sustentable.</p>
+                    <div class="empresa-stats">
+                        <div class="stat">
+                            <h4>20+</h4>
+                            <p>Años de Experiencia</p>
+                        </div>
+                        <div class="stat">
+                            <h4>50+</h4>
+                            <p>Proyectos Completados</p>
+                        </div>
+                        <div class="stat">
+                            <h4>1000+</h4>
+                            <p>Familias Felices</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="empresa-image">
+                    <img src="/images/empresa.jpg" alt="Constructora Premium" onerror="this.src='https://via.placeholder.com/600x400/2c3e50/ffffff?text=Constructora+Premium'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Estadísticas de Ventas -->
+    <section class="estadisticas">
+        <div class="container">
+            <div class="section-header">
+                <h2>Estado de Ventas</h2>
+                <p>Avance comercial del proyecto</p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card vendido">
+                    <div class="stat-icon">
+                        <span class="material-icons">check_circle</span>
+                    </div>
+                    <h3><%= estadisticas.porcentajeVendido %>%</h3>
+                    <p>Vendidas</p>
+                    <span class="stat-number"><%= estadisticas.vendidas %> unidades</span>
+                </div>
+                <div class="stat-card reservado">
+                    <div class="stat-icon">
+                        <span class="material-icons">schedule</span>
+                    </div>
+                    <h3><%= estadisticas.porcentajeReservado %>%</h3>
+                    <p>Reservadas</p>
+                    <span class="stat-number"><%= estadisticas.reservadas %> unidades</span>
+                </div>
+                <div class="stat-card disponible">
+                    <div class="stat-icon">
+                        <span class="material-icons">home</span>
+                    </div>
+                    <h3><%= estadisticas.porcentajeDisponible %>%</h3>
+                    <p>Disponibles</p>
+                    <span class="stat-number"><%= estadisticas.disponibles %> unidades</span>
+                </div>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-bar">
+                    <div class="progress-fill vendido" style="width: <%= estadisticas.porcentajeVendido %>%"></div>
+                    <div class="progress-fill reservado" style="width: <%= estadisticas.porcentajeReservado %>%"></div>
+                </div>
+                <div class="progress-labels">
+                    <span class="label-vendido">Vendidas</span>
+                    <span class="label-reservado">Reservadas</span>
+                    <span class="label-disponible">Disponibles</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Unidades en Venta -->
+    <section id="unidades" class="unidades">
+        <div class="container">
+            <div class="section-header">
+                <h2>Unidades Disponibles</h2>
+                <p>Encuentra tu hogar ideal</p>
+            </div>
+            <div class="unidades-grid">
+                <% unidades.forEach(unidad => { %>
+                <div class="unidad-card <%= unidad.estado %>">
+                    <div class="unidad-badge <%= unidad.estado %>">
+                        <%= unidad.estado === 'disponible' ? 'Disponible' : unidad.estado === 'vendido' ? 'Vendido' : 'Reservado' %>
+                    </div>
+                    <div class="unidad-image">
+                        <img src="<%= unidad.imagen %>" alt="<%= unidad.nombre %>" onerror="this.src='https://via.placeholder.com/400x300/34495e/ffffff?text=<%= unidad.tipo %>'">
+                    </div>
+                    <div class="unidad-content">
+                        <h3><%= unidad.nombre %></h3>
+                        <div class="unidad-details">
+                            <div class="detail">
+                                <span class="material-icons">square_foot</span>
+                                <span><%= unidad.superficie %></span>
+                            </div>
+                            <div class="detail">
+                                <span class="material-icons">bed</span>
+                                <span><%= unidad.tipo %></span>
+                            </div>
+                        </div>
+                        <div class="unidad-price"><%= unidad.precio %></div>
+                        <button class="btn btn-secondary" onclick="verPlano('<%= unidad.plano %>')">Ver Plano</button>
+                    </div>
+                </div>
+                <% }); %>
+            </div>
+        </div>
+    </section>
+
+    <!-- Amenities -->
+    <section id="amenities" class="amenities">
+        <div class="container">
+            <div class="section-header">
+                <h2>Amenities</h2>
+                <p>Comodidades pensadas para tu bienestar</p>
+            </div>
+            <div class="amenities-grid">
+                <% amenities.forEach(amenity => { %>
+                <div class="amenity-card">
+                    <div class="amenity-icon">
+                        <span class="material-icons"><%= amenity.icono %></span>
+                    </div>
+                    <h3><%= amenity.nombre %></h3>
+                    <p><%= amenity.descripcion %></p>
+                </div>
+                <% }); %>
+            </div>
+        </div>
+    </section>
+
+    <!-- Renders -->
+    <section id="renders" class="renders">
+        <div class="container">
+            <div class="section-header">
+                <h2>Renders del Proyecto</h2>
+                <p>Visualiza tu futuro hogar</p>
+            </div>
+            <div class="renders-grid">
+                <% renders.forEach((render, index) => { %>
+                <div class="render-card" onclick="openGallery(<%= index %>, 'renders')">
+                    <img src="<%= render.imagen %>" alt="<%= render.titulo %>" onerror="this.src='https://via.placeholder.com/600x400/1abc9c/ffffff?text=<%= render.titulo %>'">
+                    <div class="render-overlay">
+                        <h3><%= render.titulo %></h3>
+                        <span class="material-icons">zoom_in</span>
+                    </div>
+                </div>
+                <% }); %>
+            </div>
+        </div>
+    </section>
+
+    <!-- Avances de Obra -->
+    <section id="avances" class="avances">
+        <div class="container">
+            <div class="section-header">
+                <h2>Avances de Obra</h2>
+                <p>Seguimiento del progreso de construcción</p>
+            </div>
+            <div class="timeline">
+                <% avances.forEach((avance, index) => { %>
+                <div class="timeline-item <%= index % 2 === 0 ? 'left' : 'right' %>">
+                    <div class="timeline-content">
+                        <div class="timeline-date"><%= avance.fecha %></div>
+                        <h3><%= avance.descripcion %></h3>
+                        <div class="timeline-image" onclick="openGallery(<%= index %>, 'avances')">
+                            <img src="<%= avance.imagen %>" alt="<%= avance.descripcion %>" onerror="this.src='https://via.placeholder.com/400x300/e74c3c/ffffff?text=<%= avance.descripcion %>'">
+                        </div>
+                    </div>
+                </div>
+                <% }); %>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ubicación -->
+    <section id="ubicacion" class="ubicacion">
+        <div class="container">
+            <div class="section-header">
+                <h2>Ubicación</h2>
+                <p>En el corazón de la ciudad</p>
+            </div>
+            <div class="ubicacion-content">
+                <div class="ubicacion-info">
+                    <h3>Dirección</h3>
+                    <p><span class="material-icons">location_on</span> Av. Principal 1234, Ciudad</p>
+                    <h3>Puntos de Interés Cercanos</h3>
+                    <ul class="puntos-interes">
+                        <li><span class="material-icons">shopping_cart</span> Shopping Center - 5 min</li>
+                        <li><span class="material-icons">school</span> Colegios - 10 min</li>
+                        <li><span class="material-icons">local_hospital</span> Hospital - 8 min</li>
+                        <li><span class="material-icons">directions_subway</span> Metro - 3 min</li>
+                        <li><span class="material-icons">park</span> Parque - 5 min</li>
+                    </ul>
+                </div>
+                <div class="mapa">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3284.0168878654284!2d-58.38375908477037!3d-34.60373098045866!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bccacf7e1f4f1d%3A0x3e7d1f1f1f1f1f1f!2sBuenos%20Aires%2C%20Argentina!5e0!3m2!1ses!2sar!4v1234567890123!5m2!1ses!2sar" 
+                        width="100%" 
+                        height="450" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="contacto">
+        <div class="container">
+            <div class="section-header">
+                <h2>Contacto</h2>
+                <p>Estamos para ayudarte</p>
+            </div>
+            <div class="contacto-content">
+                <div class="contacto-info">
+                    <h3>Información de Contacto</h3>
+                    <div class="info-item">
+                        <span class="material-icons">phone</span>
+                        <div>
+                            <h4>Teléfono</h4>
+                            <p>+54 11 1234-5678</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <span class="material-icons">email</span>
+                        <div>
+                            <h4>Email</h4>
+                            <p>info@constructorapremium.com</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <span class="material-icons">schedule</span>
+                        <div>
+                            <h4>Horario de Atención</h4>
+                            <p>Lunes a Viernes: 9:00 - 18:00</p>
+                            <p>Sábados: 10:00 - 14:00</p>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><span class="material-icons">facebook</span></a>
+                        <a href="#" class="social-link"><span class="material-icons">camera_alt</span></a>
+                        <a href="#" class="social-link"><span class="material-icons">chat</span></a>
+                    </div>
+                </div>
+                <div class="contacto-form">
+                    <form id="formContacto">
+                        <div class="form-group">
+                            <input type="text" name="nombre" placeholder="Nombre completo" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" name="email" placeholder="Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" name="telefono" placeholder="Teléfono" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea name="mensaje" rows="5" placeholder="Mensaje" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Enviar Mensaje</button>
+                    </form>
+                    <div id="mensajeRespuesta" class="mensaje-respuesta"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Constructora Premium</h3>
+                    <p>Construyendo sueños desde 2004</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#unidades">Unidades</a></li>
+                        <li><a href="#amenities">Amenities</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Términos y Condiciones</a></li>
+                        <li><a href="#">Política de Privacidad</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Constructora Premium. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal para Galería -->
+    <div id="galleryModal" class="modal">
+        <span class="close-modal">&times;</span>
+        <div class="modal-content">
+            <img id="modalImage" src="" alt="">
+            <div class="modal-nav">
+                <button class="modal-prev"><</button>
+                <button class="modal-next">></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>
